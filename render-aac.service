@@ -1,0 +1,15 @@
+[Unit]
+Description=DaVinci render FLAC->AAC auto-converter
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/render-aac-watch.sh
+Restart=on-failure
+RestartSec=5
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=default.target
